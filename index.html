@@ -173,7 +173,8 @@ canvas#wheel{display:block;width:100%;height:100%}
 .stat-btn{width:34px;height:30px;background:none;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .stat-btn svg{width:20px;height:20px}
 .mini-chart{order:4;flex-shrink:0;display:none;padding:4px 10px;background:linear-gradient(180deg,#0a0e1d,#080a16);border-top:1px solid rgba(150,165,205,.12)}
-.mini-chart.show{display:block}
+.mini-chart.show{display:none}
+label.toggle-row:has(#miniToggle){display:none}
 .mini-chart svg{display:block;width:100%;height:56px}
 .sheet.wide{max-width:420px;max-height:90vh;overflow:auto}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -415,11 +416,50 @@ button:focus-visible{outline:2px solid #f0c95c;outline-offset:2px}
   .board-wrap{margin-right:116px}
   .actions{top:calc((100% - 114px)/2);display:grid;grid-template-columns:repeat(2,auto);gap:4px 6px;align-items:center;justify-items:center;transform:translateY(-50%) scale(.92);transform-origin:right center}
 }
+.strat-bar{order:4;flex-shrink:0;display:flex;justify-content:space-between;gap:8px;width:100%;padding:7px 12px;background:#171027;border:0;border-top:1px solid rgba(201,162,39,.35);color:#e8e8e8;font:600 12px/1.3 inherit;cursor:pointer;text-align:left}
+.strat-bar b{color:#f0c95c}.pos{color:#4ade80}.neg{color:#f87171}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#aab3d1}
+.sf select,.sf input{width:100%;padding:9px;border-radius:9px;border:1px solid rgba(201,162,39,.35);background:#120c1f;color:#fff;font-size:14px}
+.s-chart svg{display:block;width:100%;height:150px}
+.s-row{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid transparent;color:#e8e8e8;font-size:13px;cursor:pointer}
+.s-row.on{border-color:#f0c95c}
+.s-info{padding:10px 12px;border-radius:9px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.35);font-size:13px;line-height:1.5}
+.c-info{text-align:center;font-size:13px;font-weight:700;padding:4px}
+svg[data-sal]{touch-action:pan-y}
+.sheet{border-radius:22px 22px 0 0}
+.sf.s-card{display:grid}
+.s-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}
+.s-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s-tile{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.s-tile small{font-size:11px;color:#aab3d1}.s-tile b{font-size:18px;font-variant-numeric:tabular-nums}
+.s-tile b.pos{color:#4ade80}.s-tile b.neg{color:#f87171}.gold{color:#f0c95c}
+.sf select,.sf input{height:42px;border-radius:12px;border-color:rgba(255,255,255,.12);background:rgba(0,0,0,.3)}
+.s-note{grid-column:1/-1;font-size:11px;line-height:1.5;color:#8f98b8}
+.s-title{font-size:14px;font-weight:700;margin-top:4px}
+.s-info{border-radius:14px}
+.s-list{display:flex;flex-direction:column;gap:6px}
+.s-row{font-family:inherit;padding:11px 14px;border-radius:12px;font-variant-numeric:tabular-nums;text-align:left}
+.s-row.on{background:rgba(240,201,92,.12)}
+.s-main{padding:13px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0c95c,#c9a227);color:#171027;font:700 14px inherit;cursor:pointer}
+.s-main.off{background:rgba(248,113,113,.12);color:#f87171}
+.strat-bar{align-items:center;width:calc(100% - 16px);margin:6px 8px;border:1px solid rgba(240,201,92,.3);border-radius:14px;background:linear-gradient(160deg,#21173a,#140f26)}
+.strat-bar>span:last-child{font-size:17px;font-weight:800}
+.strat-open{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-shrink:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(240,201,92,.35);background:rgba(240,201,92,.1);color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+.strat-open span{display:flex;flex-direction:column;gap:2px}.strat-open b{font-size:14px}.strat-open small{font-size:12px;color:#aab3d1}.strat-open i{font-style:normal;font-size:24px;line-height:1;color:#f0c95c}
+.sf-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#aab3d1;min-width:0}
+.pick-btn{height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#fff;font:600 14px inherit;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.pick-btn::after{content:'▾';float:right;color:#f0c95c;margin-left:6px}
+.pick-wrap{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,2,8,.72)}
+.pick-box{width:100%;max-width:360px;max-height:80%;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:#151a30;border:1px solid rgba(150,165,205,.22);color:#fff}
+.pick-list{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
+.pick-opt,.pick-close{flex-shrink:0;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:rgba(255,255,255,.05);color:#fff;font:600 14px inherit;text-align:left;cursor:pointer}
+.pick-opt.on{border-color:#f0c95c;background:rgba(240,201,92,.14);color:#f0c95c}
+.pick-close{text-align:center;background:rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="sheet"><h3>Pengaturan</h3><div class="toggle-row"><span>Mode permainan</span><button class="mode-seg" id="mLive" aria-label="Ganti mode Simulasi atau Live" aria-pressed="false"><span class="m-sim">Simulasi</span><span class="m-live">Live</span></button></div><label for="bankInput">Saldo awal (menerapkan akan mereset saldo)</label><input id="bankInput" type="number" inputmode="numeric" placeholder="Ketik jumlah saldo" onfocus="this.select()" min="1" max="1000000000" step="1"><label class="toggle-row"><span>Tampilkan grafik mini di bawah histori</span><input type="checkbox" id="miniToggle"></label><label class="toggle-row"><span>Suara</span><input type="checkbox" id="soundToggle"></label><div class="sheet-actions"><button class="btn-cancel" id="bankCancel">Batal</button><button class="btn-ok" id="bankOk">Terapkan</button></div></div></div>
+<div class="modal" id="modal"><div class="sheet"><h3>Pengaturan</h3><div class="toggle-row"><span>Mode permainan</span><button class="mode-seg" id="mLive" aria-label="Ganti mode Simulasi atau Live" aria-pressed="false"><span class="m-sim">Simulasi</span><span class="m-live">Live</span></button></div><button class="strat-open" id="stratOpen"><span><b>Strategi taruhan</b><small>Pilih cara bet dan lihat grafik</small></span><i aria-hidden="true">›</i></button><label for="bankInput">Saldo awal (menerapkan akan mereset saldo)</label><input id="bankInput" type="number" inputmode="numeric" placeholder="Ketik jumlah saldo" onfocus="this.select()" min="1" max="1000000000" step="1"><label class="toggle-row"><span>Tampilkan grafik mini di bawah histori</span><input type="checkbox" id="miniToggle"></label><label class="toggle-row"><span>Suara</span><input type="checkbox" id="soundToggle"></label><div class="sheet-actions"><button class="btn-cancel" id="bankCancel">Batal</button><button class="btn-ok" id="bankOk">Terapkan</button></div></div></div>
 <div class="modal" id="statModal"><div class="sheet wide"><h3>Profit &amp; rugi</h3><div class="stat-grid" id="statGrid"></div><div class="chart-big" id="statChart"></div><div class="sheet-actions"><button class="btn-cancel" id="statReset">Reset statistik</button><button class="btn-ok" id="statClose">Tutup</button></div></div></div>
 <div class="modal" id="xModal"><div class="sheet wide"><h3 id="xTitle"></h3><div id="xBody" style="display:flex;flex-direction:column;gap:10px"></div><div class="sheet-actions"><button class="btn-cancel" id="xClose">Tutup</button></div></div></div>
 <button class="auto-stop" id="autoStop"></button>
@@ -1232,7 +1272,7 @@ async function spin(){
     if(wc){wc.classList.add('winner');setTimeout(()=>wc.classList.remove('winner'),2400)}
   },1800);
 }
-function renderHistory(animateFirst){renderHistBar();
+function renderHistory(animateFirst){renderHistBar();if(window.ST)renderStrat();
   const strip=document.getElementById('historyStrip');
   if(!history.length){strip.innerHTML='<span class="hist-empty">Belum ada putaran</span>';return}
   strip.innerHTML='';
@@ -1244,21 +1284,25 @@ function renderHistory(animateFirst){renderHistBar();
 
 /* ===== STATISTIK ===== */
 const fmtS=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
-function lineChart(w,h,mini){
-  if(!pnl.length)return '<svg viewBox="0 0 '+w+' '+h+'"><text x="'+w/2+'" y="'+h/2+'" fill="#7f6b9a" font-size="12" text-anchor="middle" dominant-baseline="central">Belum ada data taruhan</text></svg>';
-  const pts=[{c:pnl[0].c-pnl[0].p},...pnl],pad=mini?4:14,n=pts.length;
+function lineChart(w,h,mini,data){
+  const pnl_=data||pnl;
+  if(!pnl_.length)return '<svg viewBox="0 0 '+w+' '+h+'"><text x="'+w/2+'" y="'+h/2+'" fill="#7f6b9a" font-size="12" text-anchor="middle" dominant-baseline="central">Belum ada data taruhan</text></svg>';
+  const pts=[{c:pnl_[0].c-pnl_[0].p},...pnl_],pad=mini?4:14,n=pts.length;
   let mn=Math.min(0,...pts.map(p=>p.c)),mx=Math.max(0,...pts.map(p=>p.c));if(mx===mn){mx+=1;mn-=1}
   const X=i=>pad+(n===1?0:i*(w-2*pad)/(n-1)),Y=v=>pad+(mx-v)*(h-2*pad)/(mx-mn),y0=Y(0);
-  const last=pts[n-1].c,col=last>=0?'#4ade80':'#f87171';
-  let d='M'+X(0)+' '+Y(pts[0].c);pts.forEach((p,i)=>{if(i)d+='L'+X(i).toFixed(1)+' '+Y(p.c).toFixed(1)});
-  let o='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><line x1="0" x2="'+w+'" y1="'+y0+'" y2="'+y0+'" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/>';
-  o+='<path d="'+d+'L'+X(n-1)+' '+y0+'Z" fill="'+col+'" opacity=".15"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" vector-effect="non-scaling-stroke"/>';
-  if(!mini&&n<=60)pts.forEach((p,i)=>{if(i)o+='<circle cx="'+X(i)+'" cy="'+Y(p.c)+'" r="3" fill="'+(pnl[i-1].p>=0?'#4ade80':'#f87171')+'"/>'});
+  const sal=pts.map(p=>bankroll+p.c).join(),res=pts.map((p,i)=>i?pnl_[i-1].p:0).join();
+  let o='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" data-pad="'+pad+'" data-sal="'+sal+'" data-res="'+res+'" style="cursor:pointer"><line x1="0" x2="'+w+'" y1="'+y0+'" y2="'+y0+'" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/>';
+  const col=v=>v>0?'#4ade80':v<0?'#f87171':'#9ca3af';
+  const seg=(d,c,sw)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+  const at=i=>X(i).toFixed(1)+' '+Y(pts[i].c).toFixed(1);
+  for(let i=1;i<n;i++)o+=seg('M'+at(i-1)+'L'+at(i),col(pnl_[i-1].p),2);
+  const size=n>120?4:n>50?5:8;
+  for(let i=0;i<n;i++)o+=seg('M'+at(i)+'h.01',col(i?pnl_[i-1].p:0),size);
   return o+'</svg>';
 }
 function renderStats(){
   const mc=document.getElementById('miniChart');
-  if(mc.classList.contains('show'))mc.innerHTML=lineChart(300,56,true);
+  if(window.ST&&ST.on)renderStrat();else if(mc.classList.contains('show'))mc.innerHTML=lineChart(300,56,true);
   const sm=document.getElementById('statModal');if(!sm.classList.contains('show'))return;
   const w=pnl.filter(x=>x.p>0).length,l=pnl.filter(x=>x.p<0).length,tot=pnl.length?pnl[pnl.length-1].c:0;
   const best=pnl.length?Math.max(...pnl.map(x=>x.p)):0,worst=pnl.length?Math.min(...pnl.map(x=>x.p)):0;
@@ -1594,6 +1638,8 @@ function undoResult(){
 function openPad(){
   openX('Angka yang keluar');xModal.classList.add('bottom');
   el('div','res-sub',(totalBet()?'Taruhan '+fmt(totalBet())+' akan dihitung.':'Tanpa taruhan: angka cuma dicatat.')+(history.length?' Terakhir: '+history.slice(0,8).join(', '):''));
+  if(ST.on){const r=stratRun(ST.key);el('div','res-sub',stratText(r));el('div','s-chart','').innerHTML=lineChart(380,110,false,r.data)}
+  el('button','preset','Atur strategi',el('div','presets','')).onclick=openStrat;
   const g=el('div','pad','');
   for(let n=0;n<=36;n++)el('button',numColor(n),n,g).onclick=()=>liveResult(n);
   const row=el('div','presets','');
@@ -1604,6 +1650,141 @@ function openPad(){
     history=[];pnl=[];undoStack=[];renderHistory();renderStats();save();openPad();
   };
 }
+
+/* ===== STRATEGI: diputar ulang dari histori hasil, tidak memakai chip di meja ===== */
+var STRATS={flat:'Flat',martingale:'Martingale',grand:'Grand Martingale',paroli:'Paroli (Reverse Martingale)',dalembert:"D'Alembert",fibonacci:'Fibonacci',labouchere:'Labouchere 1-2-3-4',oscar:"Oscar's Grind"};
+var INFO={
+flat:'Pasang nominal yang sama terus, menang atau kalah. Contoh: 10, 10, 10.',
+martingale:'Kalah: gandakan taruhan. Menang: kembali ke dasar. Contoh kalah beruntun: 10, 20, 40, 80.',
+grand:'Kalah: gandakan lalu tambah taruhan dasar. Menang: kembali ke dasar. Contoh: 10, 30, 70, 150.',
+paroli:'Menang: gandakan taruhan. Kalah atau menang 3 kali beruntun: kembali ke dasar. Contoh: 10, 20, 40, lalu 10.',
+dalembert:'Kalah: tambah 1 taruhan dasar. Menang: kurangi 1, paling kecil sebesar dasar. Contoh kalah: 10, 20, 30.',
+fibonacci:'Kalah: naik satu angka di deret 1, 1, 2, 3, 5, 8. Menang: mundur dua angka. Taruhan = angka deret × dasar.',
+labouchere:'Mulai dari deret 1-2-3-4. Taruhan = (angka pertama + terakhir) × dasar. Menang: coret kedua angka itu. Kalah: tulis jumlahnya di ujung deret. Deret habis: mulai lagi.',
+oscar:'Target tiap seri untung 1 taruhan dasar. Kalah: taruhan tetap. Menang: naik 1 dasar, tapi tidak lebih dari yang dibutuhkan untuk mencapai target.'};
+var nums=f=>new Set(Array.from({length:36},(_,i)=>i+1).filter(f));
+var TARGETS={red:['Merah',1,nums(n=>RED_NUMS.has(n))],black:['Hitam',1,nums(n=>!RED_NUMS.has(n))],odd:['Ganjil',1,nums(n=>n%2)],even:['Genap',1,nums(n=>n%2===0)],low:['1–18',1,nums(n=>n<=18)],high:['19–36',1,nums(n=>n>18)]};
+[1,2,3].forEach(k=>{TARGETS['d'+k]=['Lusin '+k,2,nums(n=>Math.ceil(n/12)===k)];TARGETS['c'+k]=['Kolom '+k,2,nums(n=>(n-1)%3===k-1)]});
+var ST={on:false,key:'martingale',target:'red',unit:10,tp:0,sl:0};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('rouletteStrat')))}catch(_){}
+function favName(i){return favNames[i]||'Favorit '+(i+1)}
+function tgt(){
+  const m=/^f(\d+)$/.exec(ST.target),fv=m&&favs[m[1]];
+  if(fv){
+    const total=sumBets(fv),ret=n=>Object.entries(fv).reduce((a,[id,v])=>a+(BET_DEFS[id]&&BET_DEFS[id].nums.has(n)?v*(BET_DEFS[id].pay+1):0),0);
+    const pay=Math.max(1,...Array.from({length:37},(_,n)=>ret(n)/total-1));
+    return {name:favName(+m[1]),u:total,pay,net:n=>ret(n)/total-1,fav:true};
+  }
+  const [name,pay,set]=TARGETS[ST.target]||TARGETS.red;
+  return {name,u:ST.unit,pay,net:n=>set.has(n)?pay:-1};
+}
+function stratRun(key){
+  const t=tgt(),u=t.u,pay=t.pay;
+  let cash=bankroll,bet=u,k=0,seq=[1,2,3,4],ser=0,streak=0,stop='',c=0,peak=u;const data=[];
+  const limit=x=>ST.tp&&c>=ST.tp?'target profit tercapai':ST.sl&&c-x<-ST.sl?(c<=-ST.sl?'batas rugi tercapai':'taruhan berikutnya melewati batas rugi'):'';
+  const want=()=>{
+    if(key==='martingale')return u*2**k;
+    if(key==='fibonacci'){let a=1,b=1;for(let i=0;i<k;i++)[a,b]=[b,a+b];return u*a}
+    if(key==='labouchere')return u*(seq.length>1?seq[0]+seq[seq.length-1]:seq[0]);
+    return key==='flat'?u:bet;
+  };
+  for(let i=history.length-1;i>=0;i--){
+    const x=want();
+    if(stop=limit(x))break;
+    if(x>cash){stop='modal tidak cukup';break}
+    const p=Math.round(x*t.net(history[i])),win=p>0;
+    cash+=p;c+=p;peak=Math.max(peak,x);data.push({p,c});
+    if(!p)continue;
+    if(key==='martingale')k=win?0:k+1;
+    else if(key==='grand')bet=win?u:x*2+u;
+    else if(key==='paroli'){streak=win?streak+1:0;if(streak>=3)streak=0;bet=streak?x*2:u}
+    else if(key==='dalembert')bet=Math.max(u,win?x-u:x+u);
+    else if(key==='fibonacci')k=win?Math.max(0,k-2):k+1;
+    else if(key==='labouchere'){const n=x/u;if(win){seq=seq.slice(1,-1)}else seq.push(n);if(!seq.length)seq=[1,2,3,4]}
+    else if(key==='oscar'){ser+=p;if(ser>=u){ser=0;bet=u}else if(win)bet=Math.max(u,Math.min(x+u,Math.ceil((u-ser)/pay/u)*u))}
+  }
+  const next=want();
+  if(!stop)stop=limit(next);
+  if(!stop&&next>cash)stop='modal tidak cukup';
+  return {data,c,next,stop,peak:data.length?peak:0};
+}
+function stratText(r){return STRATS[ST.key]+' di '+tgt().name+'. '+(r.stop?'Berhenti: '+r.stop+'.':'Pasang berikutnya '+fmt(r.next)+'.')+' Hasil '+fmtS(r.c)}
+function renderStrat(){
+  const bar=document.getElementById('stratBar'),mc=document.getElementById('miniChart');
+  if(!bar)return;
+  bar.hidden=!ST.on;bar.style.display=ST.on?'flex':'none';
+  if(!ST.on)return;
+  const r=stratRun(ST.key);
+  mc.classList.add('show');mc.innerHTML=lineChart(300,56,true,r.data);
+  bar.innerHTML='<span><b>'+STRATS[ST.key]+'</b> · '+tgt().name.replace(/</g,'&lt;')+'<br>'+(r.stop?'<span class="neg">Berhenti: '+r.stop+'</span>':'Pasang berikutnya <b>'+fmt(r.next)+'</b>')+'</span><span class="'+(r.c<0?'neg':'pos')+'">'+fmtS(r.c)+'</span>';
+}
+function saveStrat(){try{localStorage.setItem('rouletteStrat',JSON.stringify(ST))}catch(_){}
+  const mc=document.getElementById('miniChart');
+  if(!ST.on)mc.classList.toggle('show',miniToggle.checked);
+  renderStats();renderStrat();setTimeout(()=>{fitBoard();shiftActions()},60);}
+function openPick(title,opts,cur,done){
+  const w=document.createElement('div');w.className='pick-wrap';
+  const box=el('div','pick-box','',w);el('h4','',title,box);
+  const list=el('div','pick-list','',box);
+  opts.forEach(([v,t])=>{const o=el('button','pick-opt'+(v===cur?' on':''),t,list);o.type='button';o.onclick=()=>{w.remove();done(v)}});
+  const no=el('button','pick-close','Batal',box);no.type='button';no.onclick=()=>w.remove();
+  w.onclick=e=>{if(e.target===w)w.remove()};
+  document.body.appendChild(w);
+}
+function openStrat(){
+  const sh=xBody.closest('.sheet'),top=xModal.classList.contains('show')&&$('xTitle').textContent==='Strategi taruhan'?sh.scrollTop:0;
+  modal.classList.remove('show');openX('Strategi taruhan');
+  const all=Object.keys(STRATS).map(k=>[k,stratRun(k)]),cur=all.find(a=>a[0]===ST.key)[1];
+  const tiles=el('div','s-tiles','');
+  const tile=(label,val,cls)=>{const d=el('div','s-tile','',tiles);el('small','',label,d);el('b',cls||'',val,d)};
+  tile('Saldo',fmt(bankroll+cur.c));
+  tile('Hasil',fmtS(cur.c),cur.c<0?'neg':cur.c>0?'pos':'');
+  tile('Bet berikutnya',cur.stop?'Stop':fmt(cur.next),cur.stop?'neg':'gold');
+  if(cur.stop)el('div','res-sub neg','Berhenti: '+cur.stop+'.');
+  const card=el('div','s-card','');
+  el('div','s-chart','',card).innerHTML=lineChart(380,150,false,cur.data);
+  el('div','res-sub',cur.data.length+' dari '+history.length+' hasil · taruhan terbesar '+fmt(cur.peak)+'. Geser grafik untuk detail.',card);
+  const f=el('div','sf s-card','');
+  const field=(label,node)=>{const l=el('label','',label,f);l.appendChild(node);return node};
+  const pick=(label,key,opts)=>{
+    const d=el('div','sf-f',label,f),cur=opts.find(o=>o[0]===ST[key])||opts.find(o=>o[0]==='red')||opts[0];
+    const btn=el('button','pick-btn',cur[1],d);btn.type='button';
+    btn.onclick=()=>openPick(label,opts,cur[0],v=>{ST[key]=v;ST.on=true;saveStrat();openStrat()});
+  };
+  const num=(label,key,min)=>{const n=document.createElement('input');n.type='number';n.inputMode='numeric';n.value=ST[key];n.onfocus=()=>n.select();n.onchange=()=>{ST[key]=Math.max(min,Math.floor(+n.value)||min);ST.on=true;saveStrat();openStrat()};field(label,n)};
+  pick('Strategi','key',Object.entries(STRATS));
+  pick('Pasang di','target',[...favs.map((x,i)=>['f'+i,'★ '+favName(i)+' ('+fmt(sumBets(x))+')']),...Object.entries(TARGETS).map(([v,t])=>[v,t[0]])]);
+  if(!tgt().fav)num('Taruhan dasar','unit',1);
+  num('Batas profit','tp',0);num('Batas rugi','sl',0);
+  el('div','s-note','Isi 0 pada batas berarti tanpa batas.'+(tgt().fav?' Taruhan dasar mengikuti favorit: '+fmt(tgt().u)+'.':''),f);
+  el('div','s-info','Cara bet: '+INFO[ST.key]);
+  el('div','s-title','Perbandingan strategi');
+  const list=el('div','s-list','');
+  all.forEach(([k,r])=>{const d=el('button','s-row'+(k===ST.key?' on':''),'',list);el('span','',STRATS[k]+(r.stop?' (berhenti)':''),d);el('span',r.c<0?'neg':r.c>0?'pos':'',fmtS(r.c),d);d.onclick=()=>{ST.key=k;ST.on=true;saveStrat();openStrat()}});
+  el('div','s-note','Strategi hanya mengatur besar taruhan. Bandar tetap unggul 2,7% di setiap putaran.');
+  el('button','s-main'+(ST.on?' off':''),ST.on?'Matikan strategi':'Aktifkan strategi').onclick=()=>{ST.on=!ST.on;saveStrat();closeX()};
+  sh.scrollTop=top;
+}
+document.getElementById('stratOpen').onclick=openStrat;
+(()=>{const b=document.createElement('button');b.id='stratBar';b.className='strat-bar';b.onclick=openStrat;document.getElementById('miniChart').after(b);renderStrat()})();
+
+/* ketuk titik grafik untuk melihat saldo */
+function pickDot(g,cx){
+  const sal=g.dataset.sal.split(',').map(Number),res=g.dataset.res.split(',').map(Number),n=sal.length;
+  const r=g.getBoundingClientRect(),vw=g.viewBox.baseVal.width,pad=+g.dataset.pad;
+  const i=Math.max(0,Math.min(n-1,Math.round(((cx-r.left)/r.width*vw-pad)/(vw-2*pad)*(n-1))));
+  const box=g.parentNode;let info=box.nextElementSibling;
+  if(!info||!info.classList.contains('c-info')){info=document.createElement('div');info.className='c-info';box.after(info)}
+  info.textContent=(i?'Putaran '+i+': '+(res[i]>0?'Menang +':res[i]<0?'Kalah −':'Impas ')+(res[i]?fmt(Math.abs(res[i])):''):'Awal')+' · Saldo '+fmt(sal[i]);
+  info.style.color=res[i]>0?'#4ade80':res[i]<0?'#f87171':'#e8e8e8';
+  let m=g.querySelector('.sel');
+  if(!m){m=document.createElementNS('http://www.w3.org/2000/svg','line');m.setAttribute('class','sel');m.setAttribute('stroke','#f0c95c');m.setAttribute('vector-effect','non-scaling-stroke');m.setAttribute('y1','0');m.setAttribute('y2',g.viewBox.baseVal.height);g.appendChild(m)}
+  const x=pad+(n===1?0:i*(vw-2*pad)/(n-1));m.setAttribute('x1',x);m.setAttribute('x2',x);
+}
+let dragG=null;
+document.addEventListener('pointerdown',e=>{dragG=e.target.closest('svg[data-sal]');if(dragG){dragG.setPointerCapture(e.pointerId);pickDot(dragG,e.clientX)}});
+document.addEventListener('pointermove',e=>{if(dragG)pickDot(dragG,e.clientX)});
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>dragG=null));
 
 /* ===== INIT ===== */
 /* ===== UI gaya live casino ===== */
